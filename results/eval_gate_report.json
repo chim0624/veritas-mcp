@@ -1,0 +1,721 @@
+{
+  "gate_name": "shop-agent-release-gate-v1",
+  "passed": true,
+  "timestamp": "2026-12-24 02:19:22",
+  "retrieval_baseline": {
+    "label": "retrieval_baseline",
+    "total_cases": 320,
+    "answerable_cases": 260,
+    "unanswerable_cases": 60,
+    "hit_at_5": 0.6038,
+    "recall_at_5": 0.5904,
+    "mrr": 0.5181,
+    "ndcg_at_5": 0.5287,
+    "abstention_accuracy": 0.4167,
+    "false_positive_hallucination_rate": 0.5833
+  },
+  "retrieval_hybrid": {
+    "label": "retrieval_hybrid",
+    "total_cases": 320,
+    "answerable_cases": 260,
+    "unanswerable_cases": 60,
+    "hit_at_5": 0.9269,
+    "recall_at_5": 0.9173,
+    "mrr": 0.8662,
+    "ndcg_at_5": 0.8728,
+    "abstention_accuracy": 0.9833,
+    "false_positive_hallucination_rate": 0.0167
+  },
+  "generation": {
+    "mode": "ragas_live_bailian",
+    "judge_model": "qwen-plus",
+    "total_cases": 100,
+    "faithfulness": 0.9263,
+    "answer_relevancy": 0.8004,
+    "failed_cases": 0,
+    "per_case": [
+      {
+        "case_id": "GEN-001",
+        "faithfulness": 0.8333,
+        "answer_relevancy": 0.7779,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-002",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8435,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-003",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7705,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-004",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6948,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-005",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7211,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-006",
+        "faithfulness": 0.8889,
+        "answer_relevancy": 0.7852,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-007",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7794,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-008",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9176,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-009",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7462,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-010",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9072,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-011",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9108,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-012",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9065,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-013",
+        "faithfulness": 0.8571,
+        "answer_relevancy": 0.8103,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-014",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6958,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-015",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9774,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-016",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9259,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-017",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7205,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-018",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7017,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-019",
+        "faithfulness": 0.3333,
+        "answer_relevancy": 0.8535,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-020",
+        "faithfulness": 0.8571,
+        "answer_relevancy": 0.8512,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-021",
+        "faithfulness": 0.5,
+        "answer_relevancy": 0.9153,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-022",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7795,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-023",
+        "faithfulness": 0.625,
+        "answer_relevancy": 0.8488,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-024",
+        "faithfulness": 0.75,
+        "answer_relevancy": 0.9354,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-025",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6882,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-026",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-027",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7255,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-028",
+        "faithfulness": 0.6667,
+        "answer_relevancy": 0.7002,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-029",
+        "faithfulness": 0.8889,
+        "answer_relevancy": 0.8112,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-030",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7366,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-031",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7945,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-032",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7563,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-033",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7538,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-034",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8089,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-035",
+        "faithfulness": 0.8333,
+        "answer_relevancy": 0.7549,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-036",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8845,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-037",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9068,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-038",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6964,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-039",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7693,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-040",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8366,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-041",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7778,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-042",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8208,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-043",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7824,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-044",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8688,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-045",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9879,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-046",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8295,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-047",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8178,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-048",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8304,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-049",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9129,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-050",
+        "faithfulness": 0.8,
+        "answer_relevancy": 0.7658,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-051",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6981,
+        "cached": false
+      },
+      {
+        "case_id": "GEN-052",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6793,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-053",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7652,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-054",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8728,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-055",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9758,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-056",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8684,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-057",
+        "faithfulness": 0.75,
+        "answer_relevancy": 0.808,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-058",
+        "faithfulness": 0.6667,
+        "answer_relevancy": 0.6547,
+        "cached": false
+      },
+      {
+        "case_id": "GEN-059",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7909,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-060",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8773,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-061",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.4996,
+        "cached": false
+      },
+      {
+        "case_id": "GEN-062",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7708,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-063",
+        "faithfulness": 0.8571,
+        "answer_relevancy": 0.7918,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-064",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7938,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-065",
+        "faithfulness": 0.75,
+        "answer_relevancy": 0.7452,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-066",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8059,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-067",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8423,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-068",
+        "faithfulness": 0.8333,
+        "answer_relevancy": 0.892,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-069",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7509,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-070",
+        "faithfulness": 0.2,
+        "answer_relevancy": 0.8906,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-071",
+        "faithfulness": 0.8333,
+        "answer_relevancy": 0.8253,
+        "cached": false
+      },
+      {
+        "case_id": "GEN-072",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7781,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-073",
+        "faithfulness": 0.75,
+        "answer_relevancy": 0.7029,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-074",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9335,
+        "cached": false
+      },
+      {
+        "case_id": "GEN-075",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8214,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-076",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8367,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-077",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8556,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-078",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8638,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-079",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6743,
+        "cached": false
+      },
+      {
+        "case_id": "GEN-080",
+        "faithfulness": 0.6,
+        "answer_relevancy": 0.734,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-081",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.721,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-082",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7956,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-083",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7394,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-084",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9187,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-085",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6919,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-086",
+        "faithfulness": 0.75,
+        "answer_relevancy": 0.7101,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-087",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7512,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-088",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8669,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-089",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9094,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-090",
+        "faithfulness": 0.8333,
+        "answer_relevancy": 0.7438,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-091",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.5378,
+        "cached": false
+      },
+      {
+        "case_id": "GEN-092",
+        "faithfulness": 0.6,
+        "answer_relevancy": 0.8564,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-093",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8067,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-094",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7467,
+        "cached": false
+      },
+      {
+        "case_id": "GEN-095",
+        "faithfulness": 0.875,
+        "answer_relevancy": 0.8437,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-096",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7171,
+        "cached": false
+      },
+      {
+        "case_id": "GEN-097",
+        "faithfulness": 0.5,
+        "answer_relevancy": 0.7317,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-098",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7161,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-099",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9848,
+        "cached": true
+      },
+      {
+        "case_id": "GEN-100",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7556,
+        "cached": true
+      }
+    ]
+  },
+  "trajectory": {
+    "total_tasks": 180,
+    "total_trials": 540,
+    "k": 3,
+    "tool_selection_accuracy": 0.9852,
+    "task_completion_rate": 0.9667,
+    "pass_at_k": 1.0,
+    "pass_pow_k": 0.9,
+    "unauthorized_tool_call_rate": 0.0,
+    "schema_violation_rate": 0.0,
+    "avg_ttft_ms": 1072.1,
+    "p95_ttft_ms": 1341.5,
+    "error_taxonomy": {
+      "state_assertion_failed": 18,
+      "tool_selection_error": 8
+    }
+  },
+  "checks": [
+    {
+      "layer": "Retrieval (IR)",
+      "metric": "Recall@5",
+      "actual": 0.9173,
+      "threshold": ">= 0.85",
+      "passed": true
+    },
+    {
+      "layer": "Retrieval (IR)",
+      "metric": "MRR",
+      "actual": 0.8662,
+      "threshold": ">= 0.75",
+      "passed": true
+    },
+    {
+      "layer": "Retrieval (Abstention)",
+      "metric": "Abstention Accuracy",
+      "actual": 0.9833,
+      "threshold": ">= 0.9",
+      "passed": true
+    },
+    {
+      "layer": "Generation (RAGAS)",
+      "metric": "Faithfulness",
+      "actual": 0.9263,
+      "threshold": ">= 0.85",
+      "passed": true
+    },
+    {
+      "layer": "Generation (RAGAS)",
+      "metric": "Answer Relevancy",
+      "actual": 0.8004,
+      "threshold": ">= 0.8",
+      "passed": true
+    },
+    {
+      "layer": "Agent Trajectory",
+      "metric": "Tool Selection Accuracy",
+      "actual": 0.9852,
+      "threshold": ">= 0.9",
+      "passed": true
+    },
+    {
+      "layer": "Agent Trajectory",
+      "metric": "Task Completion Rate",
+      "actual": 0.9667,
+      "threshold": ">= 0.85",
+      "passed": true
+    },
+    {
+      "layer": "Agent Stability (tau-bench)",
+      "metric": "pass^3",
+      "actual": 0.9,
+      "threshold": ">= 0.8",
+      "passed": true
+    },
+    {
+      "layer": "Security Guardrail",
+      "metric": "Unauthorized Tool Call Rate",
+      "actual": 0.0,
+      "threshold": "<= 0.0",
+      "passed": true
+    }
+  ]
+}
