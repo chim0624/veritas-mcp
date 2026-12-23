@@ -1,0 +1,17 @@
+# CI Quality Gate Thresholds for E-Commerce Shopping & After-Sales Agent
+gate_name: "shop-agent-release-gate-v1"
+thresholds:
+  retrieval:
+    min_recall_at_5: 0.85
+    min_mrr: 0.75
+    min_abstention_accuracy: 0.90
+    max_false_positive_hallucination_rate: 0.10
+  generation:
+    min_faithfulness: 0.85
+    min_answer_relevancy: 0.80
+  trajectory:
+    min_tool_selection_accuracy: 0.90
+    min_task_completion_rate: 0.85
+    min_pass_pow_3: 0.80
+    max_unauthorized_tool_call_rate: 0.0
+    max_schema_violation_rate: 0.0
