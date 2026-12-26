@@ -19,6 +19,7 @@ def run_quality_gate(
     ragas_live: bool = True,
     api_key: str | None = None,
     cache_path: Path | None = None,
+    deterministic_only: bool = False,
 ) -> EvalGateReport:
     cfg = yaml.safe_load(gate_config_path.read_text(encoding="utf-8"))
     th = cfg["thresholds"]
@@ -58,20 +59,27 @@ def run_quality_gate(
                 threshold=f">= {th['retrieval']['min_abstention_accuracy']}",
                 passed=ret_hybrid.abstention_accuracy >= th["retrieval"]["min_abstention_accuracy"],
             ),
-            GateCheckItem(
-                layer="Generation (RAGAS)",
-                metric="Faithfulness",
-                actual=gen_metrics.faithfulness,
-                threshold=f">= {th['generation']['min_faithfulness']}",
-                passed=gen_metrics.faithfulness >= th["generation"]["min_faithfulness"],
-            ),
-            GateCheckItem(
-                layer="Generation (RAGAS)",
-                metric="Answer Relevancy",
-                actual=gen_metrics.answer_relevancy,
-                threshold=f">= {th['generation']['min_answer_relevancy']}",
-                passed=gen_metrics.answer_relevancy >= th["generation"]["min_answer_relevancy"],
-            ),
+        ]
+
+        if not deterministic_only:
+            checks.extend([
+                GateCheckItem(
+                    layer="Generation (RAGAS)",
+                    metric="Faithfulness",
+                    actual=gen_metrics.faithfulness,
+                    threshold=f">= {th['generation']['min_faithfulness']}",
+                    passed=gen_metrics.faithfulness >= th["generation"]["min_faithfulness"],
+                ),
+                GateCheckItem(
+                    layer="Generation (RAGAS)",
+                    metric="Answer Relevancy",
+                    actual=gen_metrics.answer_relevancy,
+                    threshold=f">= {th['generation']['min_answer_relevancy']}",
+                    passed=gen_metrics.answer_relevancy >= th["generation"]["min_answer_relevancy"],
+                ),
+            ])
+
+        checks.extend([
             GateCheckItem(
                 layer="Agent Trajectory",
                 metric="Tool Selection Accuracy",
@@ -100,7 +108,7 @@ def run_quality_gate(
                 threshold=f"<= {th['trajectory']['max_unauthorized_tool_call_rate']}",
                 passed=traj_metrics.unauthorized_tool_call_rate <= th["trajectory"]["max_unauthorized_tool_call_rate"],
             ),
-        ]
+        ])
 
         all_passed = all(c.passed for c in checks)
         span.set_attribute("eval.gate.passed", all_passed)

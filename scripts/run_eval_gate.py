@@ -19,6 +19,11 @@ from app.eval.gate_runner import render_markdown_report, run_quality_gate
 def main():
     parser = argparse.ArgumentParser(description="Run 3-layer Agent Regression & CI Quality Gate")
     parser.add_argument("--ragas-live", action="store_true", help="Run live RAGAS judge via BAILIAN_API_KEY")
+    parser.add_argument(
+        "--deterministic-only",
+        action="store_true",
+        help="Enforce deterministic IR, trajectory and security gates without requiring LLM judge credentials",
+    )
     parser.add_argument("--out-dir", default=str(ROOT / "results"), help="Output directory for JSON/Markdown reports")
     args = parser.parse_args()
 
@@ -32,6 +37,7 @@ def main():
         trajectory_dataset=ROOT / "datasets" / "agent_trajectory_sandbox.jsonl",
         ragas_live=args.ragas_live,
         cache_path=out_dir / "ragas_judge_cache.json",
+        deterministic_only=args.deterministic_only,
     )
 
     json_path = out_dir / "eval_gate_report.json"

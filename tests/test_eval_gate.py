@@ -48,3 +48,17 @@ def test_trajectory_and_ci_gate_offline():
     assert all(c.passed for c in non_gen_checks)
     assert report.generation.mode == "ragas_offline_deterministic"
     assert report.generation.total_cases == 100
+
+
+def test_deterministic_only_ci_gate_passes():
+    report = run_quality_gate(
+        gate_config_path=ROOT / "config" / "eval_gate.yaml",
+        retrieval_dataset=ROOT / "datasets" / "retrieval_ablation.jsonl",
+        generation_dataset=ROOT / "datasets" / "generation_ragas.jsonl",
+        trajectory_dataset=ROOT / "datasets" / "agent_trajectory_sandbox.jsonl",
+        ragas_live=False,
+        deterministic_only=True,
+    )
+    assert report.passed is True
+    assert len(report.checks) == 7
+    assert all(not c.layer.startswith("Generation") for c in report.checks)

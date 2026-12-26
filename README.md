@@ -1,5 +1,7 @@
 # veritas-mcp
 
+[![CI](https://github.com/chim0624/veritas-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/chim0624/veritas-mcp/actions/workflows/ci.yml)
+
 面向电商导购与售后 Agent 系统的回归评测门禁与同源 MCP 工具服务，基于 Python（FastAPI / RAGAS / pytest / MCP SDK）构建：
 
 1. **三层回归评测与 CI 门禁（IR + RAGAS + 沙盒轨迹 / `pass^k`）**：覆盖检索消融、RAG 生成忠实度/相关性及多步工具轨迹终态校验，指标低于阈值时返回非零退出码阻断发布。
@@ -70,7 +72,10 @@ pytest -v
 # 启动 FastAPI + MCP 服务（http://127.0.0.1:9100/mcp）
 uvicorn app.main:app --host 127.0.0.1 --port 9100
 
-# 运行三层回归评测与 CI 门禁（配置 .env 中 BAILIAN_API_KEY 开启在线 RAGAS）
+# 运行确定性回归门禁（无需 API Key，CI 默认模式）
+python scripts/run_eval_gate.py --deterministic-only --out-dir /tmp/eval-gate
+
+# 运行完整三层门禁（配置 .env 中 BAILIAN_API_KEY 开启在线 RAGAS）
 cp .env.example .env
 python scripts/run_eval_gate.py --ragas-live
 ```
