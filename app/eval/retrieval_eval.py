@@ -50,16 +50,19 @@ def evaluate_retrieval_offline(
         recall_sum = 0.0
         mrr_sum = 0.0
         ndcg_sum = 0.0
+        per_case_pass: dict[str, bool] = {}
 
         for c in answerable:
             retrieved = c.hybrid_retrieved_doc_ids if variant == "hybrid" else c.baseline_retrieved_doc_ids
             top_k = retrieved[:k]
             rel = set(c.reference_doc_ids)
             if not rel:
+                per_case_pass[c.case_id] = True
                 continue
             matched = [d for d in top_k if d in rel]
             if matched:
                 hit_sum += 1.0
+            per_case_pass[c.case_id] = bool(matched)
             recall_sum += len(set(matched)) / len(rel)
             first_rank = next((idx for idx, d in enumerate(top_k, start=1) if d in rel), None)
             if first_rank is not None:
@@ -69,6 +72,7 @@ def evaluate_retrieval_offline(
         abstain_correct = 0
         for c in unanswerable:
             abstained = c.hybrid_abstained if variant == "hybrid" else c.baseline_abstained
+            per_case_pass[c.case_id] = bool(abstained)
             if abstained:
                 abstain_correct += 1
 
@@ -88,6 +92,7 @@ def evaluate_retrieval_offline(
             ndcg_at_5=round(ndcg_sum / n_ans, 4),
             abstention_accuracy=round(abstention_acc, 4),
             false_positive_hallucination_rate=round(fp_hallucination, 4),
+            per_case_pass=per_case_pass,
         )
 
 

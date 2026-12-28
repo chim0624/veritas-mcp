@@ -63,6 +63,7 @@ async def trigger_eval_gate(req: EvalRunRequest):
         trajectory_dataset=ROOT_DIR / "datasets" / "agent_trajectory_sandbox.jsonl",
         ragas_live=req.ragas_live,
         cache_path=ROOT_DIR / "results" / "ragas_judge_cache.json",
+        baseline_snapshot=ROOT_DIR / "datasets" / "baseline_eval_snapshot.json",
     )
     return report.model_dump()
 

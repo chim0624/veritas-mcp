@@ -1,11 +1,9 @@
 # veritas-mcp
 
-[![CI](https://github.com/chim0624/veritas-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/chim0624/veritas-mcp/actions/workflows/ci.yml)
-
 面向电商导购与售后 Agent 系统的回归评测门禁与同源 MCP 工具服务，基于 Python（FastAPI / RAGAS / pytest / MCP SDK）构建：
 
-1. **三层回归评测与 CI 门禁（IR + RAGAS + 沙盒轨迹 / `pass^k`）**：覆盖检索消融、RAG 生成忠实度/相关性及多步工具轨迹终态校验，指标低于阈值时返回非零退出码阻断发布。
-2. **无状态 MCP 工具服务（Streamable HTTP `/mcp`）**：将促销组合算价与多 SKU 规格对比等确定性校验逻辑暴露为标准 MCP 服务，与 Java（Spring Boot / AgentScope）在线编排服务及离线沙盒评测共用同一份规则实现，避免双端口径漂移。
+1. **三层回归评测与防劣化 CI 门禁（IR + RAGAS + 沙盒轨迹 / `pass^k`）**：覆盖检索消融、RAG 生成忠实度/相关性、多步轨迹终态断言、单任务 Token/成本预算、跨版本回归防劣化 Diff 与坏例归因明细，任一门禁不达标或出现用例劣化即返回非零退出码阻断发布。
+2. **无状态 MCP 工具服务（Streamable HTTP `/mcp`）**：将促销组合算价与多 SKU 规格对比等确定性校验逻辑暴露为标准 MCP 服务，与 Java 主编排服务及离线沙盒评测共用同一份规则实现，避免双端口径漂移。
 
 ## 架构
 
@@ -27,15 +25,17 @@
 | Layer 3 轨迹（180 × 3 = 540 runs） | Tool Selection Accuracy | — | **98.52%** | `>= 0.90` | PASS |
 | Layer 3 稳定性 | `pass^3`（`pass@3=100%`） | — | **90.00%** | `>= 0.80` | PASS |
 | Layer 3 权限约束 | Unauthorized Tool Call Rate | — | **0.00%** | `<= 0.00` | PASS |
+| 效率与成本 | Avg Steps / Avg Cost | — | **2.58 步 / ¥0.0024** | `<= 3.5 / <= ¥0.005` | PASS |
+| 回归防劣化（500 项跨版本 Diff） | Fixed / Regressed | — | **+165 / 0** | `Regressed <= 0` | PASS |
 
-完整报告见 [results/EVAL_GATE_REPORT.md](results/EVAL_GATE_REPORT.md)。
+完整门禁报告与坏例轨迹归因表见 [results/EVAL_GATE_REPORT.md](results/EVAL_GATE_REPORT.md)。
 
 ## 实现要点
 
 - **无状态 MCP 挂载**：将 `MCPServer.streamable_http_app(streamable_http_path="/mcp", stateless_http=True, json_response=True)` 挂载于根路径，消除子路由尾斜杠 307 重定向导致的客户端握手失败，支持多副本无状态部署。
 - **权限与身份隔离**：工具显式声明 `ToolAnnotations(read_only_hint=True)`；用户身份不暴露在模型可见的 `inputSchema` 中，仅由调用方通过请求 `_meta["x-agent/userId"]` 透传。
 - **Decimal 算价边界**：全程使用 `decimal.Decimal`（`ROUND_HALF_UP` 到分），处理跨店每满减、互斥券组择优、品类隔离、折扣封顶、实付底价 `0.01` 元保护与正收益凑单计算。
-- **分桶评测与增量缓存**：检索层将可答查询（260 条）与无答案查询（60 条）分桶统计；RAGAS 在线评测按内容哈希落盘缓存，迭代坏例时仅增量重评变动用例，并对 `text-embedding-v4` 限制 `chunk_size=10`。
+- **回归防劣化与坏例归因**：按基线快照（`datasets/baseline_eval_snapshot.json`）逐条比对 500 项确定性用例状态，拦截任何 `Pass -> Fail` 劣化；对全部失败试验自动生成根因分类与期望/实得状态差异表，同时核算单次试验 Token、步数与成本红线；RAGAS 在线评测按内容哈希落盘缓存，坏例迭代仅增量重评变更用例。
 
 ## 目录结构
 
@@ -50,17 +50,17 @@
 │   │   ├── spec_comparator.py      # SKU 差异矩阵与约束评分
 │   │   └── schemas.py              # Pydantic v2 模型定义
 │   └── eval/
-│       ├── retrieval_eval.py       # Layer 1: 分桶检索指标与 /rag/eval 适配
+│       ├── retrieval_eval.py       # Layer 1: 分桶检索指标、逐例状态与 /rag/eval 适配
 │       ├── ragas_eval.py           # Layer 2: RAGAS 评测（重试与内容哈希缓存）
-│       ├── trajectory_eval.py      # Layer 3: 工具轨迹、沙盒终态断言与 pass@k / pass^k
-│       └── gate_runner.py          # CI 门禁汇总与报告生成
+│       ├── trajectory_eval.py      # Layer 3: 轨迹、终态断言、pass^k、成本核算与坏例归因
+│       └── gate_runner.py          # 跨版本回归 Diff、CI 门禁汇总与 Markdown/JSON 报告
 ├── assets/                         # 架构图与评测图表
-├── config/eval_gate.yaml           # 门禁阈值配置
-├── datasets/                       # 1,260 块语料与 600 条评测用例
+├── config/eval_gate.yaml           # 门禁阈值与 Token 计费配置
+├── datasets/                       # 1,260 块语料、600 条评测用例与跨版本基线快照
 ├── scripts/
 │   ├── build_ecommerce_datasets.py # 语料与评测集构建脚本
 │   └── run_eval_gate.py            # CI 门禁入口（通过返回 0，阻断返回 2）
-└── tests/                          # pytest 单元测试与协议校验
+└── tests/                          # pytest 单元测试、协议校验与回归阻断测试
 ```
 
 ## 运行方式
@@ -72,10 +72,10 @@ pytest -v
 # 启动 FastAPI + MCP 服务（http://127.0.0.1:9100/mcp）
 uvicorn app.main:app --host 127.0.0.1 --port 9100
 
-# 运行确定性回归门禁（无需 API Key，CI 默认模式）
-python scripts/run_eval_gate.py --deterministic-only --out-dir /tmp/eval-gate
+# 运行确定性回归与防劣化门禁（CI 默认模式）
+python scripts/run_eval_gate.py --deterministic-only
 
-# 运行完整三层门禁（配置 .env 中 BAILIAN_API_KEY 开启在线 RAGAS）
+# 运行完整三层回归评测（配置 .env 中 BAILIAN_API_KEY 开启在线 RAGAS）
 cp .env.example .env
 python scripts/run_eval_gate.py --ragas-live
 ```

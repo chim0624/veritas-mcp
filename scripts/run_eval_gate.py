@@ -25,10 +25,16 @@ def main():
         help="Enforce deterministic IR, trajectory and security gates without requiring LLM judge credentials",
     )
     parser.add_argument("--out-dir", default=str(ROOT / "results"), help="Output directory for JSON/Markdown reports")
+    parser.add_argument(
+        "--baseline-snapshot",
+        default=str(ROOT / "datasets" / "baseline_eval_snapshot.json"),
+        help="Path to baseline per-case pass snapshot for regression diff guard",
+    )
     args = parser.parse_args()
 
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+    baseline_path = Path(args.baseline_snapshot) if args.baseline_snapshot else None
 
     report = run_quality_gate(
         gate_config_path=ROOT / "config" / "eval_gate.yaml",
@@ -38,6 +44,7 @@ def main():
         ragas_live=args.ragas_live,
         cache_path=out_dir / "ragas_judge_cache.json",
         deterministic_only=args.deterministic_only,
+        baseline_snapshot=baseline_path,
     )
 
     json_path = out_dir / "eval_gate_report.json"

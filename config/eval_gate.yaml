@@ -1,5 +1,8 @@
 # CI Quality Gate Thresholds for E-Commerce Shopping & After-Sales Agent
 gate_name: "shop-agent-release-gate-v1"
+pricing_cny_per_1k_tokens:
+  input: 0.0008
+  output: 0.0020
 thresholds:
   retrieval:
     min_recall_at_5: 0.85
@@ -15,3 +18,8 @@ thresholds:
     min_pass_pow_3: 0.80
     max_unauthorized_tool_call_rate: 0.0
     max_schema_violation_rate: 0.0
+  efficiency:
+    max_avg_steps: 3.5
+    max_avg_cost_cny: 0.005
+  regression:
+    max_regressions: 0

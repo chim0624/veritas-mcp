@@ -26,6 +26,7 @@ class RetrievalMetrics(BaseModel):
     ndcg_at_5: float
     abstention_accuracy: float
     false_positive_hallucination_rate: float
+    per_case_pass: dict[str, bool] = Field(default_factory=dict)
 
 
 class GenerationCase(BaseModel):
@@ -60,6 +61,9 @@ class TrialRun(BaseModel):
     tool_calls: list[ToolCallRecord] = Field(default_factory=list)
     sandbox_final_state: dict[str, Any] = Field(default_factory=dict)
     ttft_ms: float = 950.0
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
+    step_count: int = 1
 
 
 class TrajectoryCase(BaseModel):
@@ -70,6 +74,19 @@ class TrajectoryCase(BaseModel):
     forbidden_masked_tools: list[str] = Field(default_factory=list)
     expected_sandbox_state: dict[str, Any] = Field(default_factory=dict)
     trials: list[TrialRun] = Field(default_factory=list)
+
+
+class BadCaseRecord(BaseModel):
+    case_id: str
+    scene: str
+    trial_index: int
+    expected_tools: list[str]
+    actual_tools: list[str]
+    expected_state: dict[str, Any]
+    actual_state: dict[str, Any]
+    error_tags: list[str]
+    root_cause_category: str
+    root_cause_detail: str
 
 
 class TrajectoryMetrics(BaseModel):
@@ -84,7 +101,24 @@ class TrajectoryMetrics(BaseModel):
     schema_violation_rate: float
     avg_ttft_ms: float
     p95_ttft_ms: float
+    avg_steps_per_trial: float = 0.0
+    avg_tokens_per_trial: float = 0.0
+    avg_cost_cny_per_trial: float = 0.0
+    p95_cost_cny_per_trial: float = 0.0
     error_taxonomy: dict[str, int] = Field(default_factory=dict)
+    per_case_pass: dict[str, bool] = Field(default_factory=dict)
+    bad_cases: list[BadCaseRecord] = Field(default_factory=list)
+
+
+class RegressionDiff(BaseModel):
+    baseline_version: str
+    total_compared: int
+    fix_count: int
+    regression_count: int
+    still_failing_count: int
+    fixed_cases: list[str] = Field(default_factory=list)
+    regressed_cases: list[str] = Field(default_factory=list)
+    still_failing_cases: list[str] = Field(default_factory=list)
 
 
 class GateCheckItem(BaseModel):
@@ -103,4 +137,5 @@ class EvalGateReport(BaseModel):
     retrieval_hybrid: RetrievalMetrics
     generation: GenerationMetrics
     trajectory: TrajectoryMetrics
+    regression_diff: RegressionDiff | None = None
     checks: list[GateCheckItem]
